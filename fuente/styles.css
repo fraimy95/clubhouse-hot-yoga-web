@@ -58,6 +58,7 @@
   --leading-title: .88;
 
   --gutter: clamp(1rem, .25rem + 3.2vw, 3rem);
+  --badge: clamp(4.75rem, 4rem + 2.5vw, 6.25rem); /* sello del nav con el logo en el centro */
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
   --section-space: clamp(5rem, 3.6rem + 5.6vw, 9rem);
@@ -591,9 +592,8 @@ address { font-style: normal; }
   left: var(--gutter);
   top: clamp(1rem, 3vh, 1.75rem);
   display: block;
-  width: 4.5rem;
-  height: 4.5rem;
-  pointer-events: auto;
+  width: var(--badge);
+  height: var(--badge);
 }
 
 .nav__badge-ring {
@@ -613,13 +613,48 @@ address { font-style: normal; }
   text-transform: uppercase;
 }
 
-.nav__badge-star {
+/*
+  Logo Clubhouse en el centro del sello (espiral + figura, las mismas capas de la versión anterior).
+  Va fuera de .nav a propósito: el nav usa mix-blend-mode: difference, que invertiría el rosa y el marrón.
+  Cubre todo el sello, así que el sello entero lleva arriba.
+*/
+.brand-mark {
+  position: fixed;
+  left: var(--gutter);
+  top: clamp(1rem, 3vh, 1.75rem);
+  z-index: 51;
+  display: block;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  transition: opacity var(--dur-base) var(--ease-out) .9s, visibility 0s linear .9s;
+}
+
+.has-intro:not(.hero-in) .brand-mark {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.brand-mark:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 59% del sello: el círculo de la espiral queda dentro del texto que gira.
+   margin-top centra el círculo (está al 52.18% del archivo), no el archivo. */
+.brand-mark__img {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 1.25rem;
-  height: 1.25rem;
-  transform: translate(-50%, -50%);
+  width: 59%;
+  height: 59%;
+  margin-left: -29.5%;
+  margin-top: -30.79%;
+}
+
+.brand-mark__spiral {
+  transform-origin: 50% 52.18%;
+  will-change: transform;
 }
 
 .nav__actions {
@@ -629,7 +664,7 @@ address { font-style: normal; }
   display: flex;
   align-items: center;
   gap: .75rem;
-  height: 4.5rem;
+  height: var(--badge);
   pointer-events: auto;
 }
 
@@ -668,7 +703,7 @@ address { font-style: normal; }
 
 .nav__progress {
   position: absolute;
-  left: calc(var(--gutter) + 2.25rem);
+  left: calc(var(--gutter) + var(--badge) / 2);
   top: 50%;
   display: none;
   flex-direction: column;
@@ -2113,6 +2148,18 @@ html:not(.js) .dest__item { grid-area: auto; }
 /* Palabras manuscritas en el rosa de la marca sobre fondos claros (decorativas, aria-hidden) */
 .villas__script,
 .teacher__script { color: var(--accent); }
+
+/* "Encuentro" blanco sobre foto (portada y llamada final): contorno negro para que se separe de
+   "YOGA" y de la foto. Se hace con sombras en 8 direcciones (más un halo suave) y no con
+   -webkit-text-stroke, que se come la mitad del trazo fino de la letra manuscrita. */
+.hero__script,
+.cta__script {
+  text-shadow:
+    -.03em -.03em 0 #000, 0 -.03em 0 #000, .03em -.03em 0 #000,
+    -.03em 0 0 #000, .03em 0 0 #000,
+    -.03em .03em 0 #000, 0 .03em 0 #000, .03em .03em 0 #000,
+    0 0 .18em rgba(0, 0, 0, .45);
+}
 
 /* Pill para fondos oscuros: el arco que sube al pasar el ratón es crema */
 .pill--light::before { background: var(--cream); }

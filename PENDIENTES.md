@@ -34,7 +34,7 @@ Al hosting solo se sube el contenido de `sitio/`.
 - Botón de WhatsApp en la barra de arriba, en cada sección y flotante
 - robots.txt, sitemap.xml con hreflang, llms.txt (para buscadores con IA), 404.html, favicon
 - Diseño con el estilo del template Villa Marea (apertura en arco, escenas fijas al bajar, carruseles) y la paleta de la marca
-- Logo Clubhouse original sin fondo: sello giratorio arriba, logo con espiral en el footer; favicon.ico, favicon-32.png, apple-touch-icon; archivos completos en marca/logo/
+- Logo Clubhouse original sin fondo (espiral que gira con el scroll + figura): arriba a la izquierda dentro del sello giratorio y en el footer; favicon.ico, favicon-32.png, apple-touch-icon; archivos completos en marca/logo/
 - Tipografía Instrument Serif + Archivo + Pinyon Script, autoalojadas (sin fuentes externas)
 - Las animaciones respetan "reducir movimiento" y la página se lee completa sin JavaScript
 - La foto de vista previa (marca/preview-movil.jpg) es del diseño anterior
