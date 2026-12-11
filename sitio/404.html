@@ -40,6 +40,7 @@ font-display: swap;
 --tracking-title: -.02em;
 --leading-title: .88;
 --gutter: clamp(1rem, .25rem + 3.2vw, 3rem);
+--badge: clamp(4.75rem, 4rem + 2.5vw, 6.25rem);
 --max-w: 1280px;
 --container: min(100% - 2 * var(--gutter), var(--max-w));
 --section-space: clamp(5rem, 3.6rem + 5.6vw, 9rem);
@@ -465,9 +466,8 @@ position: absolute;
 left: var(--gutter);
 top: clamp(1rem, 3vh, 1.75rem);
 display: block;
-width: 4.5rem;
-height: 4.5rem;
-pointer-events: auto;
+width: var(--badge);
+height: var(--badge);
 }
 .nav__badge-ring {
 position: absolute;
@@ -484,13 +484,37 @@ font-size: var(--text-label);
 letter-spacing: .3em;
 text-transform: uppercase;
 }
-.nav__badge-star {
+.brand-mark {
+position: fixed;
+left: var(--gutter);
+top: clamp(1rem, 3vh, 1.75rem);
+z-index: 51;
+display: block;
+width: var(--badge);
+height: var(--badge);
+border-radius: 50%;
+transition: opacity var(--dur-base) var(--ease-out) .9s, visibility 0s linear .9s;
+}
+.has-intro:not(.hero-in) .brand-mark {
+opacity: 0;
+visibility: hidden;
+}
+.brand-mark:focus-visible {
+outline: 2px solid var(--accent);
+outline-offset: 2px;
+}
+.brand-mark__img {
 position: absolute;
 left: 50%;
 top: 50%;
-width: 1.25rem;
-height: 1.25rem;
-transform: translate(-50%, -50%);
+width: 59%;
+height: 59%;
+margin-left: -29.5%;
+margin-top: -30.79%;
+}
+.brand-mark__spiral {
+transform-origin: 50% 52.18%;
+will-change: transform;
 }
 .nav__actions {
 position: absolute;
@@ -499,7 +523,7 @@ top: clamp(1rem, 3vh, 1.75rem);
 display: flex;
 align-items: center;
 gap: .75rem;
-height: 4.5rem;
+height: var(--badge);
 pointer-events: auto;
 }
 .nav__book {
@@ -532,7 +556,7 @@ transition: opacity .3s ease;
 .nav__lang:hover { opacity: .7; }
 .nav__progress {
 position: absolute;
-left: calc(var(--gutter) + 2.25rem);
+left: calc(var(--gutter) + var(--badge) / 2);
 top: 50%;
 display: none;
 flex-direction: column;
@@ -1719,6 +1743,14 @@ gap: clamp(2rem, 5vw, 5rem);
 }
 .villas__script,
 .teacher__script { color: var(--accent); }
+.hero__script,
+.cta__script {
+text-shadow:
+-.03em -.03em 0 #000, 0 -.03em 0 #000, .03em -.03em 0 #000,
+-.03em 0 0 #000, .03em 0 0 #000,
+-.03em .03em 0 #000, 0 .03em 0 #000, .03em .03em 0 #000,
+0 0 .18em rgba(0, 0, 0, .45);
+}
 .pill--light::before { background: var(--cream); }
 .pill--light:hover,
 .pill--light:focus-visible {

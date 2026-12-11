@@ -78,7 +78,7 @@ Al publicar en el dominio definitivo:
 ## Decisiones de marca
 
 - **Nombre**: "Clubhouse Hot Yoga" (una palabra, como en el logo). Candace aparece como instructora.
-- **Logo**: el logo original Clubhouse pulido, figura de árbol marrón sobre espiral rosa, texto "CLUBHOUSE / HOT YOGA / ENCUENTRO". Archivos en `marca/logo/`. Como en el template, arriba a la izquierda hay un sello que gira con el texto "Clubhouse · Hot Yoga". El logo completo va en el footer, en dos capas: espiral vectorial (`img/logo-clubhouse-espiral.svg`, gira con el scroll y respeta "reducir movimiento") y figura quieta (`img/logo-clubhouse-figura-*.png`).
+- **Logo**: el logo original Clubhouse pulido, figura de árbol marrón sobre espiral rosa, texto "CLUBHOUSE / HOT YOGA / ENCUENTRO". Archivos en `marca/logo/`. Se usa en dos capas, igual que en la versión anterior: espiral vectorial (`img/logo-clubhouse-espiral.svg`, gira con el scroll y respeta "reducir movimiento") y figura quieta (`img/logo-clubhouse-figura-*.png`). Aparece arriba a la izquierda, dentro del sello del template (el texto "Clubhouse · Hot Yoga" gira alrededor), y otra vez en el footer. El logo de arriba va fuera del `<nav>` porque el nav usa `mix-blend-mode: difference`, que le invertiría los colores.
 - **Paleta** (variables CSS en `styles.css`). Toma el papel de los colores del template Villa Marea:
 
   | Uso | Variable | Color | En el template |

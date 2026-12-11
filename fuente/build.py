@@ -502,11 +502,15 @@ def page(L):
 {SPRITE}
 <a class="skip-link" href="#main">{t["skip"]}</a>
 
+<a class="brand-mark" href="#top" aria-label="{C["brand"]}, {t["top_label"]}">
+ <img class="brand-mark__img brand-mark__spiral" data-spin src="/img/logo-clubhouse-espiral.svg" alt="" width="52" height="52">
+ <img class="brand-mark__img" src="/img/logo-clubhouse-figura-96.png" srcset="/img/logo-clubhouse-figura-96.png 1x, /img/logo-clubhouse-figura-192.png 2x" alt="" width="52" height="52">
+</a>
+
 <nav class="nav" aria-label="{t["nav_label"]}">
- <a class="nav__badge" href="#top" aria-label="{C["brand"]}, {t["top_label"]}">
-  <svg class="nav__badge-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="badge-circle" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#badge-circle" textLength="236">Clubhouse · Hot Yoga · </textPath></text></svg>
-  <svg class="nav__badge-star" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-sun"/></svg>
- </a>
+ <span class="nav__badge" aria-hidden="true">
+  <svg class="nav__badge-ring" viewBox="0 0 100 100"><defs><path id="badge-circle" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#badge-circle" textLength="236">Clubhouse · Hot Yoga · </textPath></text></svg>
+ </span>
  <div class="nav__actions">
   <a class="nav__lang" href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}" aria-label="{t["other_label"]}">{t["other_short"]}</a>
   <a class="nav__book" {ext(wa)}>{t["book"]}</a>
