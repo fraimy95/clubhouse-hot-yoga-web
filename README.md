@@ -66,7 +66,7 @@ Para fotos nuevas: conviértelas a WebP en dos anchos (800 y 1600 px, o 1280 si 
 Es un sitio estático, así que sirve cualquier hosting estático. Opciones sencillas y gratuitas:
 
 - **Cloudflare Pages** o **Netlify**: conectar este repo, sin comando de build, directorio de salida `sitio`. Luego añadir el dominio personalizado.
-- **GitHub Pages**: requiere publicar desde una carpeta `/docs` o con una GitHub Action que suba `sitio/`; en planes gratis el repo debe ser público.
+- **GitHub Pages** (ya configurado): `.github/workflows/pages.yml` publica `sitio/` en cada push a `main`, en https://fraimy95.github.io/clubhouse-hot-yoga-web/ (vista previa; el workflow añade el prefijo `/clubhouse-hot-yoga-web` a las rutas). Para usar el dominio propio: crear `sitio/CNAME` con `clubhousehotyoga.com`, configurar el dominio en Settings > Pages y apuntar el DNS a GitHub; con `CNAME` el workflow deja las rutas como están.
 
 Al publicar en el dominio definitivo:
 

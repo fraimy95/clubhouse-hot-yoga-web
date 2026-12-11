@@ -1,0 +1,41 @@
+# Publica la carpeta sitio/ en GitHub Pages en cada push a main.
+# Sin dominio propio, el sitio vive en https://fraimy95.github.io/clubhouse-hot-yoga-web/
+# y las rutas absolutas ("/img/...") se reescriben con ese prefijo.
+# Cuando exista sitio/CNAME (dominio propio), no se reescribe nada.
+name: GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar sitio
+        run: |
+          cp -r sitio _site
+          if [ ! -f sitio/CNAME ]; then
+            P="/${GITHUB_REPOSITORY#*/}"
+            find _site -name '*.html' -print0 | xargs -0 sed -i -E \
+              -e "s#(href|src)=\"/([^/\"])#\1=\"$P/\2#g" \
+              -e "s#(href|src)=\"/\"#\1=\"$P/\"#g" \
+              -e "s#(srcset=\"|, )/img/#\1$P/img/#g" \
+              -e "s#url\(/fonts/#url($P/fonts/#g"
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
