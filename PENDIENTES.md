@@ -31,8 +31,10 @@ Al hosting solo se sube el contenido de `sitio/`.
 - Schema JSON-LD: ExerciseGym (NAP, servicios, reservar por WhatsApp) + WebPage + FAQPage
 - 9 preguntas frecuentes por idioma (incluye horario, reserva y precio)
 - 10 fotos en WebP (800 px y 1600 px) con alt descriptivo y carga diferida; imagen OG 1200×630
-- Botón de WhatsApp en cabecera, en cada sección y flotante
+- Botón de WhatsApp en la barra de arriba, en cada sección y flotante
 - robots.txt, sitemap.xml con hreflang, llms.txt (para buscadores con IA), 404.html, favicon
-- Logo Clubhouse original sin fondo: cabecera = icono (img/logo-clubhouse-icono-96.png) + nombre en texto; favicon.ico, favicon-32.png, apple-touch-icon; archivos completos en marca/logo/
-- Tipografía Inter Display (títulos) + Inter (texto), autoalojadas
-- Sin JavaScript ni fuentes externas: carga muy rápida
+- Diseño con el estilo del template Villa Marea (apertura en arco, escenas fijas al bajar, carruseles) y la paleta de la marca
+- Logo Clubhouse original sin fondo: sello giratorio arriba, logo con espiral en el footer; favicon.ico, favicon-32.png, apple-touch-icon; archivos completos en marca/logo/
+- Tipografía Instrument Serif + Archivo + Pinyon Script, autoalojadas (sin fuentes externas)
+- Las animaciones respetan "reducir movimiento" y la página se lee completa sin JavaScript
+- La foto de vista previa (marca/preview-movil.jpg) es del diseño anterior
