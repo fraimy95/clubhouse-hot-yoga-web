@@ -146,7 +146,7 @@ T = {
  # Retiro
  "retreat_label": "4–8 de marzo de 2027 · Playa Encuentro", "retreat_h": "Retiro Dive Deep: yoga y surf", "retreat_script": "Encuentro",
  "retreat_p": "Cinco días de yoga, meditación, surf, baile y aventura con Candace y Sara. Cada día combina hot yoga 26+2, yoga restaurativo o meditación y tiempo libre para la playa, y el último día hay una probada de la serie avanzada. Precio por persona: US$2,100 en habitación individual o US$1,900 en habitación doble. Extras opcionales: paseo a caballo, snorkel, bodywork, más sesiones de surf y kitesurf.",
- "retreat_items": ["Hotel frente al mar con desayuno diario", "Clase de surf", "Clase privada de bachata", "Excursión a cascadas con comida dominicana", "Traslado ida y vuelta al aeropuerto"],
+ "retreat_items": ["6 noches de hotel frente al mar con desayuno diario", "Clase de surf", "Clase privada de bachata", "Excursión a cascadas con comida dominicana", "Traslado ida y vuelta al aeropuerto"],
  "retreat_cta": "Quiero información del retiro",
  # Reseñas
  "reviews_h": "Lo que dicen nuestros alumnos",
@@ -259,7 +259,7 @@ T = {
              ("hot-yoga-cabarete-camello", "Students in camel pose during a hot yoga class in Encuentro", "Camel")],
  "retreat_label": "March 4–8, 2027 · Encuentro Beach", "retreat_h": "Dive Deep yoga & surf retreat", "retreat_script": "Encuentro",
  "retreat_p": "Five days of yoga, meditation, surf, dance and adventure with Candace and Sara. Each day mixes hot yoga 26+2, restorative yoga or meditation and free time at the beach, with a peek into the advanced series on the last day. Price per person: US$2,100 single occupancy or US$1,900 double occupancy. Optional add-ons: horseback riding, snorkeling, bodywork, extra surf sessions and kitesurfing.",
- "retreat_items": ["Oceanfront hotel with daily breakfast", "Surf lesson", "Private bachata lesson", "Waterfall trip with a Dominican meal", "Round-trip airport transfer"],
+ "retreat_items": ["6 nights at an oceanfront hotel with daily breakfast", "Surf lesson", "Private bachata lesson", "Waterfall trip with a Dominican meal", "Round-trip airport transfer"],
  "retreat_cta": "Ask about the retreat",
  "reviews_h": "What our students say",
  "reviews": P("PENDING: 3–5 real reviews with name and country (ideally from Google Maps)"),
@@ -857,7 +857,7 @@ llms = f"""# {C['brand']}
 - Languages: English and Spanish
 - Booking: WhatsApp https://wa.me/{C['whatsapp']} · Email {C['email']}
 - Good for: surfers, kitesurfers, travelers and residents of Cabarete
-- Retreat: "Dive Deep" yoga & surf retreat with Candace and Sara, March 4–8, 2027, Encuentro Beach. US$2,100 single / US$1,900 double occupancy per person; includes oceanfront hotel with breakfast, surf lesson, private bachata lesson, waterfall trip with Dominican meal, round-trip airport transfer
+- Retreat: "Dive Deep" yoga & surf retreat with Candace and Sara, March 4–8, 2027, Encuentro Beach. US$2,100 single / US$1,900 double occupancy per person; includes 6 nights at an oceanfront hotel with breakfast, surf lesson, private bachata lesson, waterfall trip with Dominican meal, round-trip airport transfer
 
 ## Pages
 - [English]({S}/en/): classes, schedule, FAQ, location
