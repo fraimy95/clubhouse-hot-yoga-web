@@ -62,15 +62,15 @@ def img(name, alt, sizes="100vw", eager=False, cls="", attrs=""):
 T = {
 "es": {
  "path": "/", "other": "/en/", "other_lang": "en", "other_label": "English", "other_short": "EN", "locale": "es_DO",
- "title": f"Hot Yoga en Cabarete, Encuentro | {C['brand']}",
- "desc": "Clases de hot yoga 26+2 y yin yoga en Playa Encuentro, Cabarete (República Dominicana). Sala a 40 °C, grupos pequeños y reserva fácil por WhatsApp.",
+ "title": f"Hot Yoga en Cabarete, estilo Bikram 26+2 | {C['brand']}",
+ "desc": "Hot yoga estilo Bikram (26+2: 26 posturas y 2 respiraciones) y yin yoga en Playa Encuentro, Cabarete, República Dominicana. Sala a 40 °C, grupos pequeños, reserva por WhatsApp.",
  "wa_text": "Hola, quiero reservar una clase de hot yoga en Encuentro.",
  "skip": "Saltar al contenido", "nav_label": "Principal", "top_label": "volver arriba",
  "book": "Reservar", "book_class": "Reservar clase", "wa_btn": "Reservar por WhatsApp",
  "ids": {"classes": "clases", "prices": "precios", "studio": "estudio", "retreat": "retiro", "faq": "faq", "contact": "contacto"},
  "slide_of": "de", "prev_photo": "Foto anterior", "next_photo": "Foto siguiente", "prev_class": "Clase anterior", "next_class": "Clase siguiente",
  # Hero
- "h1_plain": "Hot yoga en Cabarete, a pasos de las olas de Encuentro",
+ "h1_plain": "Hot yoga estilo Bikram (26+2) en Cabarete, a pasos de las olas de Encuentro",
  "hero_alt": "Clase de hot yoga en grupo en el estudio de madera de Playa Encuentro, Cabarete",
  "hero_sides": ("Hot yoga 26+2", "Cabarete · RD"),
  "marquee": ["Sala a 40 °C", "Grupos pequeños", "Reserva por WhatsApp"],
@@ -83,7 +83,7 @@ T = {
  "about_alts": ["Alumna en postura de arco de pie en una clase de hot yoga en Cabarete",
                 "Clase de hot yoga en grupo en Flores Surf Camp, Cabarete"],
  "about_carousel": "Fotos de las clases",
- "hero_p": "Suda, respira y recupera el cuerpo después del surf. Clases de hot yoga 26+2 de lunes a viernes, en grupos pequeños y con reserva por WhatsApp.",
+ "hero_p": "Suda, respira y recupera el cuerpo después del surf. Clases de hot yoga 26+2 (estilo Bikram) de lunes a viernes, en grupos pequeños y con reserva por WhatsApp.",
  "about_p": [
    "Nuestro estudio está dentro de Flores Surf Camp, en Playa Encuentro, uno de los spots de surf más conocidos del norte de República Dominicana. Es un espacio de madera, con espejos y calefacción, donde practicamos en grupos pequeños para que cada alumno reciba atención.",
    "El hot yoga es un buen complemento para surfistas, kitesurfers y viajeros: trabaja la movilidad de hombros, caderas y espalda, mejora el equilibrio y te enseña a respirar con calma bajo esfuerzo. Muchos alumnos dicen que duermen mejor y se sienten menos rígidos tras unas semanas de práctica.",
@@ -156,6 +156,7 @@ T = {
  "faq_h": "Preguntas frecuentes",
  "faq": [
   ("¿Qué es el hot yoga 26+2?", "Es una serie fija de 26 posturas y 2 ejercicios de respiración que se practica en una sala caliente (40 °C y 40 % de humedad). La secuencia es siempre la misma, así que es fácil de seguir y de medir el progreso."),
+  ("¿Es lo mismo que Bikram yoga?", "Sí, es el mismo estilo. Practicamos la serie clásica de 26 posturas y 2 ejercicios de respiración (26+2) que popularizó el Bikram yoga, en sala caliente a 40 °C. Si buscas Bikram yoga o hot yoga en Cabarete o Puerto Plata, esta es la clase."),
   ("¿Necesito experiencia para tomar una clase?", "No. Las clases son para todos los niveles. La instructora te da opciones más suaves en cada postura; en tu primera clase lo importante es quedarte en la sala y respirar."),
   ("¿Qué debo llevar?", "Ropa ligera que pueda mojarse, una toalla grande para poner sobre la esterilla, una toalla pequeña y mucha agua. Llega hidratado y evita comer fuerte 2 horas antes."),
   ("¿Dónde está el estudio?", "Dentro de Flores Surf Camp, en Playa Encuentro, Cabarete, provincia de Puerto Plata, República Dominicana. Está a unos minutos del centro de Cabarete."),
@@ -184,14 +185,14 @@ T = {
 },
 "en": {
  "path": "/en/", "other": "/", "other_lang": "es", "other_label": "Español", "other_short": "ES", "locale": "en_US",
- "title": f"Hot Yoga in Cabarete, Encuentro Beach | {C['brand']}",
- "desc": "Hot yoga 26+2 and yin yoga classes at Encuentro Beach, Cabarete, Dominican Republic. Heated room at 40 °C (104 °F), small groups, easy booking on WhatsApp.",
+ "title": f"Bikram-Style Hot Yoga 26+2 in Cabarete | {C['brand']}",
+ "desc": "Bikram-style hot yoga (26+2: 26 postures and 2 breathing exercises) and yin yoga at Encuentro Beach, Cabarete, Dominican Republic. Heated to 104 °F, small groups, book on WhatsApp.",
  "wa_text": "Hi, I'd like to book a hot yoga class in Encuentro.",
  "skip": "Skip to content", "nav_label": "Main", "top_label": "back to top",
  "book": "Book", "book_class": "Book a class", "wa_btn": "Book on WhatsApp",
  "ids": {"classes": "classes", "prices": "prices", "studio": "studio", "retreat": "retreat", "faq": "faq", "contact": "contact"},
  "slide_of": "of", "prev_photo": "Previous photo", "next_photo": "Next photo", "prev_class": "Previous class", "next_class": "Next class",
- "h1_plain": "Hot yoga in Cabarete, steps from the Encuentro surf break",
+ "h1_plain": "Bikram-style hot yoga (26+2) in Cabarete, steps from the Encuentro surf break",
  "hero_alt": "Group hot yoga class in the wooden studio at Encuentro Beach, Cabarete",
  "hero_sides": ("Hot yoga 26+2", "Cabarete · DR"),
  "marquee": ["Heated to 104 °F", "Small groups", "Book on WhatsApp"],
@@ -203,7 +204,7 @@ T = {
  "about_alts": ["Student in standing bow pose during a hot yoga class in Cabarete",
                 "Group hot yoga class at Flores Surf Camp, Cabarete"],
  "about_carousel": "Class photos",
- "hero_p": "Sweat, breathe and reset your body after a surf session. Hot yoga 26+2 Monday to Friday, in small groups, booked on WhatsApp.",
+ "hero_p": "Sweat, breathe and reset your body after a surf session. Bikram-style hot yoga 26+2 Monday to Friday, in small groups, booked on WhatsApp.",
  "about_p": [
    "Our studio sits inside Flores Surf Camp at Encuentro Beach, one of the best-known surf spots on the north coast of the Dominican Republic. It's a heated, mirrored wooden room where we keep groups small so every student gets real attention.",
    "Hot yoga pairs well with surfing, kitesurfing and travel: it opens up the shoulders, hips and back, sharpens balance and teaches you to stay calm and breathe under effort. Many students tell us they sleep better and feel less stiff after a few weeks.",
@@ -266,6 +267,7 @@ T = {
  "faq_h": "Frequently asked questions",
  "faq": [
   ("What is hot yoga 26+2?", "It's a set series of 26 postures and 2 breathing exercises practiced in a heated room (40 °C / 104 °F, 40 % humidity). The sequence is always the same, so it's easy to follow and to measure your progress."),
+  ("Is this the same as Bikram yoga?", "Yes, it's the same style. We teach the classic series of 26 postures and 2 breathing exercises (26+2) made popular by Bikram yoga, in a room heated to 104 °F. If you're looking for Bikram yoga or hot yoga in Cabarete or Puerto Plata, this is the class."),
   ("Do I need yoga experience?", "No. Classes are for all levels. The teacher offers easier options for every posture; in your first class the goal is simply to stay in the room and keep breathing."),
   ("What should I bring?", "Light clothes you don't mind soaking, a large towel for your mat, a small towel and plenty of water. Arrive hydrated and avoid a heavy meal 2 hours before class."),
   ("Where is the studio?", "Inside Flores Surf Camp at Encuentro Beach, Cabarete, Puerto Plata province, Dominican Republic, a few minutes from downtown Cabarete."),
@@ -353,7 +355,7 @@ def schema(L, t):
     url = C["site"] + t["path"]
     biz = {
       "@type": "ExerciseGym", "@id": C["site"] + "/#business", "name": C["brand"], "logo": C["site"] + "/img/logo-clubhouse-800.png",
-      "description": t["desc"], "url": url, "image": C["site"] + "/img/og-hot-yoga-cabarete.jpg",
+      "description": t["desc"], "keywords": "hot yoga, Bikram yoga, Bikram-style hot yoga, 26+2, 26 postures and 2 breathing exercises, yin yoga, Cabarete, Encuentro, Puerto Plata", "url": url, "image": C["site"] + "/img/og-hot-yoga-cabarete.jpg",
       "telephone": C["phone_schema"], "email": C["email"],
       "address": {"@type": "PostalAddress", "streetAddress": C["street"], "addressLocality": C["locality"],
                   "addressRegion": C["region"], "addressCountry": C["country"]},
@@ -836,7 +838,7 @@ write(os.path.join(OUT, "sitemap.xml"), f'''<?xml version="1.0" encoding="UTF-8"
 e = T["en"]
 llms = f"""# {C['brand']}
 
-> Hot yoga 26+2 (Bikram-style) and yin/restorative yoga studio inside Flores Surf Camp, Encuentro Beach, Cabarete, Puerto Plata, Dominican Republic. Classes by reservation only via WhatsApp {C['phone_display']}; classes are cancelled if nobody books.
+> Bikram-style hot yoga 26+2 (the classic Bikram yoga series of 26 postures and 2 breathing exercises) and yin/restorative yoga studio inside Flores Surf Camp, Encuentro Beach, Cabarete, Puerto Plata, Dominican Republic. Classes by reservation only via WhatsApp {C['phone_display']}; classes are cancelled if nobody books.
 
 ## Key facts
 - Location: {C['street']}, {C['locality']}, {C['region']}, Dominican Republic
