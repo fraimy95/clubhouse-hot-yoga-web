@@ -144,9 +144,9 @@ T = {
              ("hot-yoga-cabarete-respiracion", "Grupo en la postura silla con calefactores encendidos en el estudio de Cabarete", "Postura silla, con calefactores"),
              ("hot-yoga-cabarete-camello", "Alumnos en postura de camello durante una clase de hot yoga en Encuentro", "Camello")],
  # Retiro
- "retreat_label": "Una semana en la costa norte", "retreat_h": "Retiro de yoga y surf", "retreat_script": "Encuentro",
- "retreat_p": "Una semana para profundizar tu práctica y descubrir la costa norte, con el estudio como base y el mar de Encuentro como telón de fondo. Próximas fechas: " + P("PENDIENTE: fechas y precio del próximo retiro") + ".",
- "retreat_items": ["Yoga diario", "Clase de surf", "Paseo a caballo", "Clase de bachata", "Playa Preciosa"],
+ "retreat_label": "4–8 de marzo de 2027 · Playa Encuentro", "retreat_h": "Retiro Dive Deep: yoga y surf", "retreat_script": "Encuentro",
+ "retreat_p": "Cinco días de yoga, meditación, surf, baile y aventura con Candace y Sara. Cada día combina hot yoga 26+2, yoga restaurativo o meditación y tiempo libre para la playa, y el último día hay una probada de la serie avanzada. Precio por persona: US$2,100 en habitación individual o US$1,900 en habitación doble. Extras opcionales: paseo a caballo, snorkel, bodywork, más sesiones de surf y kitesurf.",
+ "retreat_items": ["Hotel frente al mar con desayuno diario", "Clase de surf", "Clase privada de bachata", "Excursión a cascadas con comida dominicana", "Traslado ida y vuelta al aeropuerto"],
  "retreat_cta": "Quiero información del retiro",
  # Reseñas
  "reviews_h": "Lo que dicen nuestros alumnos",
@@ -257,9 +257,9 @@ T = {
              ("hot-yoga-26-flexion-adelante", "Students folding forward in a hot yoga 26+2 class", "Forward fold"),
              ("hot-yoga-cabarete-respiracion", "Group in chair pose with the heaters on at the Cabarete studio", "Chair pose, heaters on"),
              ("hot-yoga-cabarete-camello", "Students in camel pose during a hot yoga class in Encuentro", "Camel")],
- "retreat_label": "A week on the north coast", "retreat_h": "Yoga & surf retreat", "retreat_script": "Encuentro",
- "retreat_p": "A week to deepen your practice and explore the north coast, with the studio as your base and the Encuentro surf as your backdrop. Next dates: " + P("PENDING: next retreat dates and price") + ".",
- "retreat_items": ["Daily yoga", "Surf lesson", "Horseback ride", "Bachata class", "Playa Preciosa"],
+ "retreat_label": "March 4–8, 2027 · Encuentro Beach", "retreat_h": "Dive Deep yoga & surf retreat", "retreat_script": "Encuentro",
+ "retreat_p": "Five days of yoga, meditation, surf, dance and adventure with Candace and Sara. Each day mixes hot yoga 26+2, restorative yoga or meditation and free time at the beach, with a peek into the advanced series on the last day. Price per person: US$2,100 single occupancy or US$1,900 double occupancy. Optional add-ons: horseback riding, snorkeling, bodywork, extra surf sessions and kitesurfing.",
+ "retreat_items": ["Oceanfront hotel with daily breakfast", "Surf lesson", "Private bachata lesson", "Waterfall trip with a Dominican meal", "Round-trip airport transfer"],
  "retreat_cta": "Ask about the retreat",
  "reviews_h": "What our students say",
  "reviews": P("PENDING: 3–5 real reviews with name and country (ideally from Google Maps)"),
@@ -378,7 +378,15 @@ def schema(L, t):
     web = {"@type": "WebPage", "@id": url, "url": url, "name": t["title"], "headline": t["h1_plain"], "inLanguage": L,
            "about": {"@id": C["site"] + "/#business"}, "dateModified": TODAY,
            "primaryImageOfPage": C["site"] + "/img/og-hot-yoga-cabarete.jpg"}
-    return json.dumps({"@context": "https://schema.org", "@graph": [biz, web, faq]}, ensure_ascii=False, indent=1)
+    event = {"@type": "Event", "@id": url + "#retreat", "name": t["retreat_h"], "description": t["retreat_p"],
+             "startDate": "2027-03-04", "endDate": "2027-03-08", "inLanguage": L,
+             "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+             "location": {"@type": "Place", "name": C["street"], "address": biz["address"]},
+             "organizer": {"@id": C["site"] + "/#business"}, "image": C["site"] + "/img/og-hot-yoga-cabarete.jpg",
+             "url": url + "#" + t["ids"]["retreat"],
+             "offers": [{"@type": "Offer", "name": n, "price": pr, "priceCurrency": "USD", "url": f"https://wa.me/{C['whatsapp']}",
+                         "availability": "https://schema.org/InStock"} for n, pr in (("Single occupancy", "2100"), ("Double occupancy", "1900"))]}
+    return json.dumps({"@context": "https://schema.org", "@graph": [biz, web, faq, event]}, ensure_ascii=False, indent=1)
 
 def ext(href):  # enlace externo (WhatsApp, Maps)
     return f'href="{href}" rel="noopener" target="_blank"'
@@ -849,6 +857,7 @@ llms = f"""# {C['brand']}
 - Languages: English and Spanish
 - Booking: WhatsApp https://wa.me/{C['whatsapp']} · Email {C['email']}
 - Good for: surfers, kitesurfers, travelers and residents of Cabarete
+- Retreat: "Dive Deep" yoga & surf retreat with Candace and Sara, March 4–8, 2027, Encuentro Beach. US$2,100 single / US$1,900 double occupancy per person; includes oceanfront hotel with breakfast, surf lesson, private bachata lesson, waterfall trip with Dominican meal, round-trip airport transfer
 
 ## Pages
 - [English]({S}/en/): classes, schedule, FAQ, location
