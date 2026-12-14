@@ -132,7 +132,7 @@ T = {
  "prices": [("Clase de hot yoga", "RD$600"), ("Reserva", "Por WhatsApp, antes de la clase")],
  # Instructora
  "teacher_label": "Tu instructora", "teacher_script": "tu guía",
- "teacher_p": "Candace " + P("PENDIENTE: apellido, certificaciones, años enseñando y foto") + " guía las clases con un enfoque cercano y seguro, corrigiendo cada postura según tu nivel.",
+ "teacher_p": "Candace guía las clases con un enfoque cercano y seguro, corrigiendo cada postura según tu nivel.",
  # Estudio (ventanas + galería)
  "studio_h": "Estudio",
  "studio_alt": "Interior del estudio de hot yoga en Encuentro con techo de madera y espejos",
@@ -150,7 +150,7 @@ T = {
  "retreat_cta": "Quiero información del retiro",
  # Reseñas
  "reviews_h": "Lo que dicen nuestros alumnos",
- "reviews": P("PENDIENTE: 3–5 reseñas reales con nombre y país (idealmente copiadas de Google Maps)"),
+ "reviews": "",  # PENDIENTE: 3–5 reseñas reales; la sección se oculta mientras esté vacío
  # Preguntas
  "faq_label": "Antes de tu primera clase",
  "faq_h": "Preguntas frecuentes",
@@ -247,7 +247,7 @@ T = {
  "schedule": [("Monday to Thursday", "5:15 pm"), ("Friday", "9:00 am"), ("Saturday & Sunday", "No classes for now")],
  "prices": [("Hot yoga class", "RD$600"), ("Booking", "On WhatsApp, before class")],
  "teacher_label": "Your teacher", "teacher_script": "your guide",
- "teacher_p": "Candace " + P("PENDING: last name, certifications, years teaching and photo") + " leads every class with a warm, safety-first approach, adjusting each posture to your level.",
+ "teacher_p": "Candace leads every class with a warm, safety-first approach, adjusting each posture to your level.",
  "studio_h": "Studio",
  "studio_alt": "Inside the hot yoga studio in Encuentro with a wooden ceiling and mirrors",
  "studio_note": "A heated, mirrored wooden room inside Flores Surf Camp. We keep groups small so every student gets real attention.",
@@ -262,7 +262,7 @@ T = {
  "retreat_items": ["6 nights at an oceanfront hotel with daily breakfast", "Surf lesson", "Private bachata lesson", "Waterfall trip with a Dominican meal", "Round-trip airport transfer"],
  "retreat_cta": "Ask about the retreat",
  "reviews_h": "What our students say",
- "reviews": P("PENDING: 3–5 real reviews with name and country (ideally from Google Maps)"),
+ "reviews": "",
  "faq_label": "Before your first class",
  "faq_h": "Frequently asked questions",
  "faq": [
@@ -470,6 +470,14 @@ def page(L):
         <p class="label gallery__caption">{cap}</p>
        </li>''' for i, (n, alt, cap) in enumerate(t["gallery"]))
 
+    reviews_html = (f'''<section class="reviews" aria-labelledby="reviews-title">
+  <div class="container reviews__inner">
+   <svg class="reviews__mark" aria-hidden="true"><use href="#i-quote"/></svg>
+   <h2 class="label label--strong" id="reviews-title">{t["reviews_h"]}</h2>
+   <p class="reviews__text">{t["reviews"]}</p>
+  </div>
+ </section>
+''' if t["reviews"] else "")
     retreat_items = "".join(f"<li>{x}</li>" for x in t["retreat_items"])
     faq = "".join(f'<details class="faq__item"><summary><span>{q}</span><span class="faq__icon" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in t["faq"])
     links = lambda items: "".join(f'<a class="label" href="#{ids[k]}">{lbl}</a>' for k, lbl in items)
@@ -738,14 +746,7 @@ def page(L):
   </div>
  </section>
 
- <section class="reviews" aria-labelledby="reviews-title">
-  <div class="container reviews__inner">
-   <svg class="reviews__mark" aria-hidden="true"><use href="#i-quote"/></svg>
-   <h2 class="label label--strong" id="reviews-title">{t["reviews_h"]}</h2>
-   <p class="reviews__text">{t["reviews"]}</p>
-  </div>
- </section>
-
+ {reviews_html}
  <section class="faq" id="{ids["faq"]}" aria-labelledby="faq-title">
   <div class="container faq__inner">
    <header class="faq__head">
