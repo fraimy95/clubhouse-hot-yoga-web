@@ -11,7 +11,7 @@ CONFIG = {
   "whatsapp": "17604214373",
   "phone_display": "+1 (760) 421-4373",
   "phone_schema": "+1-760-421-4373",
-  "email": "Candacecoderre3990@gmail.com",
+  "email": "candacecoderre3990@gmail.com",
   "street": "Flores Surf Camp, Playa Encuentro",
   "locality": "Cabarete",
   "region": "Puerto Plata",
@@ -148,6 +148,7 @@ T = {
  "retreat_p": "Cinco días de yoga, meditación, surf, baile y aventura con Candace y Sara. Cada día combina hot yoga 26+2, yoga restaurativo o meditación y tiempo libre para la playa, y el último día hay una probada de la serie avanzada. Precio por persona: US$2,100 en habitación individual o US$1,900 en habitación doble. Extras opcionales: paseo a caballo, snorkel, bodywork, más sesiones de surf y kitesurf.",
  "retreat_items": ["6 noches de hotel frente al mar con desayuno diario", "Clase de surf", "Clase privada de bachata", "Excursión a cascadas con comida dominicana", "Traslado ida y vuelta al aeropuerto"],
  "retreat_cta": "Quiero información del retiro",
+ "retreat_wa": "Hola, quiero información del retiro Dive Deep (4–8 de marzo de 2027).",
  # Reseñas
  "reviews_h": "Lo que dicen nuestros alumnos",
  "reviews": "",  # PENDIENTE: 3–5 reseñas reales; la sección se oculta mientras esté vacío
@@ -261,6 +262,7 @@ T = {
  "retreat_p": "Five days of yoga, meditation, surf, dance and adventure with Candace and Sara. Each day mixes hot yoga 26+2, restorative yoga or meditation and free time at the beach, with a peek into the advanced series on the last day. Price per person: US$2,100 single occupancy or US$1,900 double occupancy. Optional add-ons: horseback riding, snorkeling, bodywork, extra surf sessions and kitesurfing.",
  "retreat_items": ["6 nights at an oceanfront hotel with daily breakfast", "Surf lesson", "Private bachata lesson", "Waterfall trip with a Dominican meal", "Round-trip airport transfer"],
  "retreat_cta": "Ask about the retreat",
+ "retreat_wa": "Hi, I'd like info about the Dive Deep retreat (March 4–8, 2027).",
  "reviews_h": "What our students say",
  "reviews": "",
  "faq_label": "Before your first class",
@@ -415,7 +417,7 @@ def slide_attrs(t, i, n):
 def page(L):
     t = T[L]; url = C["site"] + t["path"]; ids = t["ids"]
     wa = f"https://wa.me/{C['whatsapp']}?text=" + urllib.parse.quote(t["wa_text"])
-    wa_r = f"https://wa.me/{C['whatsapp']}?text=" + urllib.parse.quote(t["retreat_cta"] + " – " + C["brand"])
+    wa_r = f"https://wa.me/{C['whatsapp']}?text=" + urllib.parse.quote(t["retreat_wa"])
     side_l, side_r = t["hero_sides"]
     marquee_group = '<div class="hero__marquee-group">' + "".join(f"<span>{m} ·</span>" for m in t["marquee"] * 3) + "</div>"
 
